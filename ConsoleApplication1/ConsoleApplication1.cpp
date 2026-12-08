@@ -4,36 +4,75 @@
 #include <iostream>
 
 
+// Här lär vi att använda klasser i C++
 
-class human {
 
-private:
-	int number1 = 200;
-	float decimal = 20.20;
+class car_model {
+
 
 public:
-	int x;
-	int y;
-	void function1() {
-		std::cout << "This is function 1" << std::endl;
 
-	}
-
-	//void flow1(int x) {
+	int price;
+	double engine_capacity;
+	std::string name = "Volvo";
 
 
-//	}
-
-	//void flow1(int z, int y) {
-
-
-//	}
 
 };
 
-//void human::function1() {
-	//std::cout << "This is function 1" << std::endl;
-//}
+
+class book {
+
+public:
+
+	std::string title;
+	std::string author;
+	int year;
+
+
+
+
+};
+
+
+class functions {
+
+public:
+
+	int value;
+
+	void MyFunction() {
+		std::cout << "Hello World" << std::endl;
+
+	}
+
+	void MyFunction2();
+
+	
+};
+
+
+void functions::MyFunction2() {
+
+	std::cout << "Hello guest!" << std::endl;
+}
+
+
+class Truck {
+
+
+public: 
+
+	int speed = 0;
+
+
+	void accelerate(int summit) {
+
+		speed +=summit;
+	}
+};
+
+
 
 
 
@@ -42,25 +81,50 @@ int main()
 {
 
 
-	human class1;
+
+
+	car_model car1;
+
+
+	// accesing the attributes of the class
+
+	car1.price = 200000;
+	car1.engine_capacity = 2.0;
+	car1.name = "Volvo"; 
+
+	// print attributes of the class 
+
+
+	std::cout << "car1 price: " << car1.price << std::endl;
+	std::cout<< "car1 engine capacity: " << car1.engine_capacity << std::endl;
+	std::cout<< "car1 name: " << car1.name << std::endl;
+
+
+	// another class object for book
+
+	book book1;
+
+	book1.title = "The great gatsby";
 
 	
-    int number=10;
+   
+	// print attributes of the class book
 
-    std::cout << "Enter the right value? " << std::endl;
-    int value;
-	std::cin >> value;
-	if (value == 20 || value == 10)
-	{
-		std::cout << "The value is correct" << std::endl;
-	}
-	else
-	{
-		std::cout << "The value is incorrect" << std::endl;
-	}
+	functions function_class;
+
+	function_class.MyFunction(); // calling the function from the class
+	function_class.MyFunction2(); // calling the function from the class
 
 
-	
+	// another class object for Truck
+
+	Truck truck1;
+
+	truck1.accelerate(50);
+	truck1.accelerate(20);
+	std::cout << truck1.speed << std::endl;
+
+
 
 	return 0; 
 
@@ -70,13 +134,4 @@ int main()
 
 
 
-// Run program: Ctrl + F5 or Debug > Start Without Debugging menu
-// Debug program: F5 or Debug > Start Debugging menu
 
-// Tips for Getting Started: 
-//   1. Use the Solution Explorer window to add/manage files
-//   2. Use the Team Explorer window to connect to source control
-//   3. Use the Output window to see build output and other messages
-//   4. Use the Error List window to view errors
-//   5. Go to Project > Add New Item to create new code files, or Project > Add Existing Item to add existing code files to the project
-//   6. In the future, to open this project again, go to File > Open > Project and select the .sln file
